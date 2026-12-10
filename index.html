@@ -1,0 +1,491 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BetPlay Arena — Plataforma de Apuestas Deportivas</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- CABECERA PRINCIPAL -->
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <div class="brand">
+        <div class="brand-badge">BA</div>
+        <div>
+          <h1>BetPlay <span>Arena</span></h1>
+          <small>Sistema Digital de Apuestas Responsables</small>
+        </div>
+      </div>
+
+      <div class="topbar-actions">
+        <div class="balance-pill" title="Saldo disponible de demostración">
+          <span>Saldo Demo:</span>
+          <strong id="userBalance">$250.00</strong>
+        </div>
+        <button class="btn-help-header" id="openHelpModalBtn" aria-label="Pedir ayuda inmediata">
+          🆘 Pedir Ayuda
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- NAVEGACIÓN POR SEGMENTO DE USUARIO -->
+  <nav class="segment-nav" aria-label="Selector de experiencia de usuario">
+    <div class="container">
+      <p class="nav-hint">Selecciona el perfil de experiencia UX/UI:</p>
+      <div class="segment-tabs" role="tablist">
+        <button class="tab-btn active" role="tab" aria-selected="true" data-target="view-fun">
+          <span class="tab-icon">🎉</span>
+          <span class="tab-text">
+            <strong>Diversión y Ocio</strong>
+            <small>Aprendizaje guiado y bajo riesgo</small>
+          </span>
+        </button>
+
+        <button class="tab-btn" role="tab" aria-selected="false" data-target="view-pro">
+          <span class="tab-icon">📊</span>
+          <span class="tab-text">
+            <strong>Modo Experto / Pro</strong>
+            <small>Analítica, cuotas y combinadas</small>
+          </span>
+        </button>
+
+        <button class="tab-btn" role="tab" aria-selected="false" data-target="view-support">
+          <span class="tab-icon">🛡️</span>
+          <span class="tab-text">
+            <strong>Protección y Apoyo</strong>
+            <small>Control financiero y prevención</small>
+          </span>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- CONTENIDO PRINCIPAL -->
+  <main class="container main-content">
+
+    <!-- =========================================================
+         INTERFAZ 1: PERSONAS QUE APUESTAN POR DIVERSIÓN
+         ========================================================= -->
+    <section id="view-fun" class="segment-view active">
+      <div class="view-header">
+        <div>
+          <span class="badge-yellow">Modo Recreativo · Aprendizaje Activo</span>
+          <h2>Disfruta el partido con control total</h2>
+          <p>Aprende cómo funcionan las apuestas deportivas paso a paso con montos recreativos y confirmación segura.</p>
+        </div>
+        <div class="budget-meter-card">
+          <div class="meter-top">
+            <span>Presupuesto semanal de ocio</span>
+            <strong id="funBudgetText">$15.00 / $50.00</strong>
+          </div>
+          <div class="progress-track">
+            <div class="progress-fill" id="funBudgetBar" style="width: 30%;"></div>
+          </div>
+          <small>El 70% de tu presupuesto recreativo sigue intacto.</small>
+        </div>
+      </div>
+
+      <!-- Glosario interactivo (Principio de Aprendizaje) -->
+      <div class="learning-bar">
+        <span>💡 <strong>Glosario rápido:</strong></span>
+        <button class="tooltip-trigger" data-tip="La cuota indica cuánto ganas por cada $1 apostado. Ejemplo: cuota 2.00 duplica tu monto si aciertas.">¿Qué es una cuota?</button>
+        <button class="tooltip-trigger" data-tip="Apuesta simple significa elegir un solo resultado en un único partido. Es la opción más sencilla para empezar.">¿Qué es apuesta simple?</button>
+        <button class="tooltip-trigger" data-tip="Un presupuesto recreativo es dinero destinado exclusivamente al entretenimiento, igual que ir al cine.">¿Presupuesto de ocio?</button>
+        <div class="tooltip-box" id="funTooltipBox" hidden></div>
+      </div>
+
+      <div class="grid-2-col">
+        <!-- Lista de partidos sencillos -->
+        <div class="card-green">
+          <h3>⚽ Partidos Destacados Hoy</h3>
+          <p class="card-sub">Haz clic en una cuota para simular tu jugada recreativa:</p>
+
+          <div class="match-list">
+            <article class="match-item">
+              <div class="match-meta">
+                <span>Liga Campeones · 14:45</span>
+                <span class="tag-easy">Popular</span>
+              </div>
+              <h4>Real Madrid vs. Bayern Múnich</h4>
+              <div class="odds-row">
+                <button class="odd-btn" data-match="Real Madrid vs Bayern" data-pick="Local (Real Madrid)" data-odd="2.10">
+                  <span>Local</span>
+                  <strong>2.10</strong>
+                </button>
+                <button class="odd-btn" data-match="Real Madrid vs Bayern" data-pick="Empate" data-odd="3.40">
+                  <span>Empate</span>
+                  <strong>3.40</strong>
+                </button>
+                <button class="odd-btn" data-match="Real Madrid vs Bayern" data-pick="Visitante (Bayern)" data-odd="3.20">
+                  <span>Visita</span>
+                  <strong>3.20</strong>
+                </button>
+              </div>
+            </article>
+
+            <article class="match-item">
+              <div class="match-meta">
+                <span>Premier League · 16:30</span>
+                <span class="tag-easy">Recomendado</span>
+              </div>
+              <h4>Arsenal vs. Liverpool</h4>
+              <div class="odds-row">
+                <button class="odd-btn" data-match="Arsenal vs Liverpool" data-pick="Local (Arsenal)" data-odd="2.35">
+                  <span>Local</span>
+                  <strong>2.35</strong>
+                </button>
+                <button class="odd-btn" data-match="Arsenal vs Liverpool" data-pick="Empate" data-odd="3.30">
+                  <span>Empate</span>
+                  <strong>3.30</strong>
+                </button>
+                <button class="odd-btn" data-match="Arsenal vs Liverpool" data-pick="Visitante (Liverpool)" data-odd="2.90">
+                  <span>Visita</span>
+                  <strong>2.90</strong>
+                </button>
+              </div>
+            </article>
+          </div>
+        </div>
+
+        <!-- Simulador y Prevención de Errores en 2 pasos -->
+        <div class="card-dark">
+          <h3>🎟️ Tu Boleto Recreativo</h3>
+          <div id="funEmptyState" class="empty-box">
+            Selecciona una cuota a la izquierda para probar el simulador sin compromiso.
+          </div>
+
+          <form id="funBetForm" hidden novalidate>
+            <div class="selected-pick-box">
+              <small id="funMatchLabel">Partido</small>
+              <strong id="funPickLabel">Selección</strong>
+              <span class="odd-pill">Cuota: <b id="funOddLabel">1.00</b></span>
+            </div>
+
+            <label for="funAmountInput">Monto recreativo ($1 a $25 máx.):</label>
+            <div class="quick-chips">
+              <button type="button" class="chip-amt" data-val="2">$2</button>
+              <button type="button" class="chip-amt" data-val="5">$5</button>
+              <button type="button" class="chip-amt" data-val="10">$10</button>
+            </div>
+            <input type="number" id="funAmountInput" min="1" max="25" step="1" value="5" required>
+            <small class="error-msg" id="funErrorMsg"></small>
+
+            <div class="payout-preview">
+              <span>Retorno potencial si aciertas:</span>
+              <strong id="funPotentialWin">$10.50</strong>
+            </div>
+
+            <!-- Prevención de errores: Doble verificación -->
+            <div class="confirm-guard">
+              <label class="checkbox-label">
+                <input type="checkbox" id="funConfirmCheck">
+                <span>Confirmo que este monto es parte de mi presupuesto de entretenimiento.</span>
+              </label>
+            </div>
+
+            <button type="submit" class="btn-yellow full-width">Confirmar Jugada Recreativa</button>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         INTERFAZ 2: PERSONAS CON EXPERIENCIA Y EXPERTOS EN APUESTAS
+         ========================================================= -->
+    <section id="view-pro" class="segment-view">
+      <div class="view-header">
+        <div>
+          <span class="badge-yellow">Terminal Pro · Analítica Avanzada</span>
+          <h2>Centro de Trading Deportivo y Cuotas</h2>
+          <p>Herramientas de probabilidad implícita, gestión de banca (Kelly Criterion) y apuestas combinadas con control de varianza.</p>
+        </div>
+        <div class="odds-format-box">
+          <label for="oddsFormatSelect">Formato de cuota:</label>
+          <select id="oddsFormatSelect">
+            <option value="decimal">Decimal (2.50)</option>
+            <option value="american">Americana (+150)</option>
+            <option value="fractional">Fraccionaria (3/2)</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="grid-pro">
+        <!-- Tabla de Mercados y Estadísticas en Vivo -->
+        <div class="card-green">
+          <h3>📈 Mercados con Valor Estadístico (xG & H2H)</h3>
+          <div class="table-responsive">
+            <table class="pro-table">
+              <thead>
+                <tr>
+                  <th>Evento</th>
+                  <th>xG (Local/Vis)</th>
+                  <th>Prob. Implícita</th>
+                  <th>1 (Local)</th>
+                  <th>X (Empate)</th>
+                  <th>2 (Visita)</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>
+                    <strong>Inter Milán vs. Napoli</strong>
+                    <small class="sub-td">Serie A · Posesión 58% / 42%</small>
+                  </td>
+                  <td>1.85 / 1.12</td>
+                  <td>52.6%</td>
+                  <td><button class="pro-odd-btn" data-id="m1-1" data-label="Inter Gana" data-odd="1.90">1.90</button></td>
+                  <td><button class="pro-odd-btn" data-id="m1-x" data-label="Inter-Napoli Empate" data-odd="3.50">3.50</button></td>
+                  <td><button class="pro-odd-btn" data-id="m1-2" data-label="Napoli Gana" data-odd="4.10">4.10</button></td>
+                </tr>
+                <tr>
+                  <td>
+                    <strong>Barcelona vs. Atlético</strong>
+                    <small class="sub-td">LaLiga · H2H últimos 5: 4V-1E</small>
+                  </td>
+                  <td>2.10 / 1.30</td>
+                  <td>57.1%</td>
+                  <td><button class="pro-odd-btn" data-id="m2-1" data-label="Barcelona Gana" data-odd="1.75">1.75</button></td>
+                  <td><button class="pro-odd-btn" data-id="m2-x" data-label="Barça-Atleti Empate" data-odd="3.80">3.80</button></td>
+                  <td><button class="pro-odd-btn" data-id="m2-2" data-label="Atlético Gana" data-odd="4.50">4.50</button></td>
+                </tr>
+                <tr>
+                  <td>
+                    <strong>B. Dortmund vs. Leverkusen</strong>
+                    <small class="sub-td">Bundesliga · Ambos marcan: 78%</small>
+                  </td>
+                  <td>1.70 / 1.95</td>
+                  <td>41.6%</td>
+                  <td><button class="pro-odd-btn" data-id="m3-1" data-label="Dortmund Gana" data-odd="2.65">2.65</button></td>
+                  <td><button class="pro-odd-btn" data-id="m3-x" data-label="Dortmund-Lev Empate" data-odd="3.60">3.60</button></td>
+                  <td><button class="pro-odd-btn" data-id="m3-2" data-label="Leverkusen Gana" data-odd="2.40">2.40</button></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <!-- Calculadora Kelly Criterion -->
+          <div class="kelly-box">
+            <h4>🧮 Calculadora de Stake Óptimo (Criterio de Kelly Fraccionado 25%)</h4>
+            <div class="kelly-grid">
+              <div>
+                <label for="kellyProb">Tu prob. estimada (%):</label>
+                <input type="number" id="kellyProb" value="58" min="1" max="99">
+              </div>
+              <div>
+                <label for="kellyOdd">Cuota decimal:</label>
+                <input type="number" id="kellyOdd" value="1.90" min="1.01" step="0.05">
+              </div>
+              <div class="kelly-result">
+                <span>Stake sugerido:</span>
+                <strong id="kellyOutput">2.92% ($7.30)</strong>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Boleto Parlay / Combinada -->
+        <div class="card-dark">
+          <div class="slip-header">
+            <h3>⚡ Boleto Combinado (Parlay)</h3>
+            <button type="button" class="btn-text-danger" id="clearParlayBtn">Limpiar</button>
+          </div>
+
+          <div id="parlayList" class="parlay-items">
+            <p class="empty-box">Agrega 1 o más selecciones desde la tabla de mercados.</p>
+          </div>
+
+          <div id="varianceWarning" class="warning-banner" hidden>
+            ⚠️ <strong>Alerta de Varianza:</strong> Combinar 3 o más eventos reduce drásticamente la probabilidad real de acierto.
+          </div>
+
+          <form id="proBetForm" novalidate>
+            <div class="pro-summary">
+              <div><span>Cuota Total:</span><strong id="parlayTotalOdd">1.00</strong></div>
+              <div><span>Prob. Implícita:</span><strong id="parlayImpliedProb">0%</strong></div>
+            </div>
+
+            <label for="proStakeInput">Importe de inversión ($):</label>
+            <input type="number" id="proStakeInput" value="10" min="1" max="250" step="1">
+            <small class="error-msg" id="proErrorMsg"></small>
+
+            <div class="payout-preview">
+              <span>Retorno Estimado:</span>
+              <strong id="parlayPayout">$0.00</strong>
+            </div>
+
+            <button type="submit" class="btn-yellow full-width">Ejecutar Orden en Boleto</button>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         INTERFAZ 3: PERSONAS QUE JUEGAN POR NECESIDAD ECONÓMICA
+         ========================================================= -->
+    <section id="view-support" class="segment-view">
+      <div class="alert-hero">
+        <div class="alert-hero-icon">💛</div>
+        <div>
+          <h2>Las apuestas deportivas NO son una fuente de ingresos ni pagan deudas</h2>
+          <p>Matemáticamente, las cuotas siempre incluyen un margen a favor de la casa. Si atraviesas dificultades económicas, apostar dinero que necesitas para vivir aumenta el riesgo financiero.</p>
+        </div>
+      </div>
+
+      <div class="grid-2-col">
+        <!-- Calculadora de Impacto en Gastos Esenciales -->
+        <div class="card-green">
+          <h3>🏠 Calculadora de Protección de Gastos Básicos</h3>
+          <p class="card-sub">Antes de realizar cualquier depósito, visualiza qué representa ese dinero en tus necesidades reales:</p>
+
+          <label for="essentialInput">Monto que pensabas apostar ($):</label>
+          <input type="number" id="essentialInput" value="30" min="1" max="5000">
+
+          <div class="impact-grid">
+            <div class="impact-item">
+              <span class="impact-emoji">🛒</span>
+              <strong id="impactFood">3 días</strong>
+              <small>De alimentación básica</small>
+            </div>
+            <div class="impact-item">
+              <span class="impact-emoji">💡</span>
+              <strong id="impactBills">60%</strong>
+              <small>De recibo de luz o agua</small>
+            </div>
+            <div class="impact-item">
+              <span class="impact-emoji">🚌</span>
+              <strong id="impactTransport">20 viajes</strong>
+              <small>De transporte público</small>
+            </div>
+          </div>
+
+          <div class="support-actions-box">
+            <h4>🛑 Herramientas de Pausa Inmediata (Prevención de Errores)</h4>
+            <p>Bloquea el acceso a apuestas de forma preventiva con un solo clic:</p>
+            <div class="pause-buttons">
+              <button type="button" class="btn-outline-yellow" id="pause24Btn">Pausar cuenta 24 horas</button>
+              <button type="button" class="btn-outline-yellow" id="pause7dBtn">Pausar cuenta 7 días</button>
+            </div>
+            <p id="pauseFeedback" class="feedback-ok" hidden></p>
+          </div>
+        </div>
+
+        <!-- Formulario de Límites Estrictos y Autoevaluación -->
+        <div class="card-dark">
+          <h3>📋 Configura un Tope Máximo Diario</h3>
+          <form id="supportLimitForm" novalidate>
+            <label for="dailyCapInput">Límite máximo diario permitido ($):</label>
+            <input type="number" id="dailyCapInput" value="5" min="0" max="50" required>
+            <small class="helper-text">Recomendamos $0 si tienes deudas pendientes o estrés financiero.</small>
+            <small class="error-msg" id="supportErrorMsg"></small>
+
+            <button type="submit" class="btn-yellow full-width">Guardar Límite de Protección</button>
+          </form>
+
+          <hr class="divider">
+
+          <h3>🧭 Autoevaluación Rápida (Confidencial)</h3>
+          <div class="quiz-box">
+            <p>¿Has apostado recientemente buscando recuperar dinero perdido o cubrir gastos del hogar?</p>
+            <div class="quiz-btns">
+              <button type="button" class="btn-quiz" data-ans="yes">Sí, me ha pasado</button>
+              <button type="button" class="btn-quiz" data-ans="no">No, solo por ocio</button>
+            </div>
+            <div id="quizResultBox" class="quiz-result" hidden></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- FOOTER CON FORMULARIO DE LÍMITES Y SOPORTE -->
+  <footer class="footer">
+    <div class="container footer-grid">
+      <div>
+        <h4>BetPlay Arena · Juego Responsable (+18)</h4>
+        <p>Plataforma educativa y demostrativa diseñada bajo principios de usabilidad, prevención de errores y protección financiera.</p>
+      </div>
+      <div>
+        <h4>¿Necesitas orientación gratuita?</h4>
+        <p>Línea de Ayuda Confidencial 24/7: <strong>0800-11-2233</strong></p>
+        <button class="btn-yellow-sm" id="footerHelpBtn">Contactar Consejero Ahora</button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- MODAL DE AYUDA INMEDIATA -->
+  <div class="modal-backdrop" id="helpModal" hidden role="dialog" aria-modal="true" aria-labelledby="helpModalTitle">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3 id="helpModalTitle">🆘 Centro de Ayuda y Soporte Inmediato</h3>
+        <button class="close-modal" id="closeHelpModalBtn" aria-label="Cerrar ventana">&times;</button>
+      </div>
+      <p>No estás solo. Si sientes ansiedad, urgencia por recuperar dinero o pérdida de control, elige una acción inmediata:</p>
+
+      <div class="help-options">
+        <div class="help-card">
+          <strong>📞 Línea Nacional Gratuita (24/7)</strong>
+          <p>Atención psicológica y financiera anónima: <b>0800-11-2233</b></p>
+        </div>
+        <div class="help-card">
+          <strong>🔒 Autoexclusión Instantánea</strong>
+          <p>Bloquea todas las apuestas en esta sesión de inmediato.</p>
+          <button class="btn-yellow-sm" id="selfExcludeBtn">Activar Bloqueo Ahora</button>
+        </div>
+      </div>
+
+      <form id="helpCallbackForm" class="callback-form" novalidate>
+        <h4>Solicitar llamada de un especialista</h4>
+        <label for="helpName">Tu nombre o alias:</label>
+        <input type="text" id="helpName" placeholder="Ej. Carlos M." required>
+        <label for="helpContact">Teléfono o correo electrónico:</label>
+        <input type="text" id="helpContact" placeholder="Ej. 999-888-777 o correo@ejemplo.com" required>
+        <small class="error-msg" id="helpFormError"></small>
+        <button type="submit" class="btn-yellow full-width">Solicitar Contacto Confidencial</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- CHATBOT FLOTANTE (ARENABOT) -->
+  <div class="chatbot-wrapper">
+    <button class="chatbot-fab" id="chatbotToggleBtn" aria-label="Abrir asistente virtual ArenaBot">
+      💬 <span>ArenaBot</span>
+    </button>
+
+    <div class="chatbot-window" id="chatbotWindow" hidden>
+      <div class="chat-header">
+        <div>
+          <strong>🤖 ArenaBot · Asistente UX</strong>
+          <small id="chatContextLabel">Modo: Diversión y Ocio</small>
+        </div>
+        <button id="closeChatBtn" aria-label="Cerrar chat">&times;</button>
+      </div>
+
+      <div class="chat-messages" id="chatMessages">
+        <div class="msg bot">
+          ¡Hola! Soy <strong>ArenaBot</strong>. Estoy adaptado a tu perfil actual. ¿En qué puedo ayudarte hoy?
+        </div>
+      </div>
+
+      <div class="chat-quick-replies" id="chatQuickReplies">
+        <button type="button" data-q="¿Cómo funciona una cuota?">¿Cómo funciona una cuota?</button>
+        <button type="button" data-q="Quiero fijar un límite de gasto">Fijar límite de gasto</button>
+        <button type="button" data-q="Necesito ayuda urgente">Necesito ayuda</button>
+      </div>
+
+      <form class="chat-input-form" id="chatForm">
+        <input type="text" id="chatInput" placeholder="Escribe tu consulta..." autocomplete="off" required>
+        <button type="submit" aria-label="Enviar mensaje">➤</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- NOTIFICACIÓN TOAST -->
+  <div id="toast" class="toast" hidden></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
